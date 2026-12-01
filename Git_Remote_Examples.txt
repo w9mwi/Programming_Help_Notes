@@ -41,7 +41,7 @@ GIT CLONE - Clones a remote Git repository to your local git repository/folder.
             If the remote repo is named iwm9w/My_Git_Repo and is located on bitbucket.org,
             replace the two similar commands above with these two commands:
             $ git clone git@ssh.bitbucket.org:iwm9w/My_Git_Repo.git
-            $ git remote add origin git@github.org:iwm9w/My_Git_Repo.git
+            $ git remote add origin git@ssh.bitbucket.org:iwm9w/My_Git_Repo.git
 
             If you want the cloned repository to exist in a folder having a different
             name (i.e., /home/tjb/My_Cloned_Repo), run the following command instead.
@@ -69,8 +69,8 @@ GIT CLONE - Clones a remote Git repository to your local git repository/folder.
 
             The -u flag permanently links the connection between your local main
             branch and the remote "origin/main" branch so the next time you need
-            to run the "git push", "git fetch" of "git pull" command, you can just
-            run "git push" without specifying any flags or arguments.
+            to run the "git push", "git fetch" or "git pull" command, you can just
+            run those comands without specifying any flags or arguments.
 
             If you need only the latest version of the code, instead of a history of every
             commit made, you can save time and disk space by running a "shallow clone".
