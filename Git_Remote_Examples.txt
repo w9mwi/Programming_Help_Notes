@@ -151,8 +151,12 @@ GIT CLONE - Clones a remote Git repository to your local git repository/folder.
             The "--depth 1" flag downloads only the single most recent
             commit instead of the entire project history.
 
+=============================================================================
 
+GIT FETCH - The "git fetch command updates your local record of the remote
 
+The "git pull" command downloads new data from a remote repository executes the "git fetch" command followed
+            by either the "git merge" or git rebase" command.  
 
 
 =============================================================================
