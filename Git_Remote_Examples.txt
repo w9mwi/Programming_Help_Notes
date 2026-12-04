@@ -1,6 +1,25 @@
+REMOTE REPOSITORY
+=================
 A remote Git repository is usually located on a remote server.  However,
 any repository that's not the one you're working from is considered
 "remote", even if that other repository is located on your computer.
+
+============================================================================================
+
+GIT COMMANDS USED TO COMMUNICATE WITH A REMOTE REPOSITORY
+=========================================================
+There are only four Git commands that communicate between a local Git repository
+(located on your computer) and a remote Git repository.
+
+1) git clone
+2) git fetch
+3) git pull
+4) git push
+
+All other Git commands work only on the repository you're working from.
+These four Git commands are covered below.
+
+============================================================================================
 
 HOW TO CREATE A NEW REMOTE GIT REPOSITORY AND LINK IT TO A LOCAL REPOSITORY
 ===========================================================================
@@ -10,37 +29,36 @@ github.com or bitbucket.org from the command line on your local computer
 by using the Linux "curl" command.
 
 This tutorial only covers creating a new remote git repository via
-a web browser.
+a web browser, and not via the "curl" command.
 
 
 1) Navigate to your user account on github.com or bitbucket.org via
    a web browser and create a new reposirory named My_Git_Repo and
    leave it empty.
 
-2) On your local computer, open a command-line console window and create
-   a new folder named "My_Git_Repo".  Next, navigate into the My_Git_Repo
+2) On your local computer, open a command-line console window and create a
+   new folder named "My_Git_Repo".  Next, navigate into that My_Git_Repo
    folder and run the following command.
    $ git init -b main   ("-b main" creates a git branch named "main")
 
    Confirm the above command created a ".git" folder within the My_Git_Repo folder.
 
-3) Create some files that will reside in your My_Git_Repo folder.  Then,
-   add and commit those files into your local repository by running the
-   following commands.
+3) Create some files that reside in your My_Git_Repo folder.  Then, add and commit
+   those files into your local repository by running the following commands.
    $ git add .
    $ git commit -m "A comment describing the new files committed."
-   $ git status  (Confirm it returns the following 2 lines of text.)
+   $ git status  (Confirm this command returns the following 2 lines of text.)
    On branch main
    nothing to commit, working tree clean
 
-4) Run the following command.
+4) From your local My_Git_Repo folder the following command.
    $ git remote add origin git@github.com:w9mwi/My_Git_Repo.git
 
-   NOTE: If the git repository is located on bitbucket.org, use this command instead.
-         $ git remote add origin git@ssh.bitbucket.org:iwm9w/My_Git_Repo.git
+   If the git repository is located on bitbucket.org, use this command instead.
+   $ git remote add origin git@ssh.bitbucket.org:iwm9w/My_Git_Repo.git
 
-   The above command updates the hidden file .git/config  inside the My_Git_Repo folder.
-   It does not connect to the internet or transfer any data.
+   The above command updates the hidden file .git/config  inside your local
+   My_Git_Repo folder.  It doesn't connect to the internet or transfer any data.
 
 5) Run the following command:
    $ git push -u origin main
@@ -58,8 +76,8 @@ a web browser.
      to run the "git push", "git fetch" of "git pull" command, you can just
      run "git push" without specifying any flags or arguments.
 
-   The following command prints the names od all remote repositories,
-   returning text similar to what appears below.
+   The following command prints the names of all remote repositories.
+   The returning text will be similar to the text below the command.
    $ git remote -v
      central_repo git@github.com:w9mwi/central_repo.git (fetch)
      central_repo git@github.com:w9mwi/central_repo.git (push)
@@ -72,46 +90,24 @@ a web browser.
 
 ============================================================================================
 
-There are only 4 Git commands that communicate between a local Git repository
-(located on your computer) and a remote Git repository.
-
-1) git clone
-2) git fetch
-3) git pull
-4) git push
-
-All other Git commands work only on the repository you're working from.
-This page covers these 4 Git commands.
-
-============================================================================================
-
 GIT CLONE - Clones a remote Git repository to your local git repository/folder.
 
-            NOTE - A remote repository is usually located on a remote server,
-                   not on your local computer.  However, assume you have two Git
-                   repositories on your local computer located in folders named
-                   Repo_1 and Repo_2.  If you're currently working in the Repo_1
-                   folder/repository, the Repo_2 folder/repository is considered
-                   a remote repository from your Repo_1 folder/repository (and
-                   vice-versa) even though they're both contained on your local
-                   computer.  Therefore, you can clone a git repository from another
-                   git repository on your local computer, or from a repository packaged
-                   within a Git ".bundle" archive file.
-
-            Git translates a "git clone" command into 5 separate commands.  For example,
-            Git translates the following command into the 5 commands below it.
+            To clone a repository located at https://github.com/w9mwi/My_Git_Repo,
+            run the following command from your user folder (i.e., /home/tjb).
             $ git clone git@github.com:w9mwi/My_Git_Repo.git
 
+            The "git clone" command is translated into 5 separate commands.  In this
+            example, the "git clone" command executed is translated int the following
+            five commands.
             $ mkdir My_Git_Repo
             $ cd My_Git_Repo
             $ git init
             $ git remote add origin git@github.com:w9mwi/My_Git_Repo.git
             $ git pull origin main
 
-            If the remote repo is named iwm9w/My_Git_Repo and is located on bitbucket.org,
-            replace the two similar commands above with these two commands:
-            $ git clone git@ssh.bitbucket.org:iwm9w/My_Git_Repo.git
-            $ git remote add origin git@ssh.bitbucket.org:iwm9w/My_Git_Repo.git
+            If the remote repo is located at https://bitbucket.org/iwm9w/My_Git_Rrepo
+            replace the "github.com:w9mwi" text in the two commands above with the
+            text "ssh.bitbucket.org:iwm9w" instead.
 
             If you want the cloned repository to exist in a folder having a different
             name (i.e., /home/tjb/My_Cloned_Repo), run the following command instead.
@@ -125,17 +121,17 @@ GIT CLONE - Clones a remote Git repository to your local git repository/folder.
             By default, Git clones only the repository's default branch, which is usually
             named "main" or "master"--it doesn't clone any other branches.  To clone a
             different branch from a remote repository specify the -b flag, followed by
-            the branch name as in the following command.
+            the branch name, like this.
 
             $ git clone -b branchName git@github.com:w9mwi/My_Git_Repo.git
 
-            Running this command will also designate "origin" as the branch name you cloned.
+            Running this command also designates "origin" as the branch name you cloned.
             Therefore, when you run the the "git fetch", "git pull", or "git push" commands
             later, they will work without having to specify a branch name in those commands.
-            However, if you create a new branch on your local computer named "newFeature_1",
+            However, if you create a new branch on your local computer named "new_feature",
             you will need to run the following command for it to appear on the remote repository.
 
-            $ git push -u origin new-feature
+            $ git push -u origin new_feature
 
             The -u flag permanently links the connection between your local main
             branch and the remote "origin/main" branch so the next time you need
