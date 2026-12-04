@@ -149,7 +149,13 @@ GIT CLONE - Clones a remote Git repository to your local git repository/folder.
 
 =============================================================================
 
-GIT FETCH - The "git fetch command updates your local record of the remote
+GIT FETCH - Downloads from a remote repository any new commits, branches, and tags
+            that you don't yet have in your working directory.  So you can see
+            the latest file changes made by other developers since your last
+            "git pull" from the remote repository.
+            
+
+The "git fetch command updates your local record of the remote
 
 The "git pull" command downloads new data from a remote repository executes the "git fetch" command followed
             by either the "git merge" or git rebase" command.  
