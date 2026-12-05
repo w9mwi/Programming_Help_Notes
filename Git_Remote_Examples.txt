@@ -151,7 +151,15 @@ GIT CLONE - Clones a remote Git repository to your local git repository/folder.
 
 GIT FETCH - The "git fetch" command downloads new commits, branches, and tags
             from a remote repository that you don't yet have in your working
-            directory.  The "git pull" alos does this, but there is a difference.
+            directory.  The "git pull" command does the same, but the "git pull"
+            updates files in your working directory and changes your commit
+            history.  The "git fetch" command doesn't change your commit history,
+            and updates files contained only in the hidden ".git" folder (not any
+            files in your working directory).
+
+Because of this, "git fetch" is completely non-destructive—-you can run it at
+any time without any risk of altering your unsaved or uncommitted files.
+
 
             The "git fetch command updates your local record of the remote
 
