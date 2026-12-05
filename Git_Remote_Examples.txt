@@ -152,20 +152,47 @@ GIT CLONE - Clones a remote Git repository to your local git repository/folder.
 GIT FETCH - The "git fetch" command downloads new commits, branches, and tags
             from a remote repository that you don't yet have in your working
             directory.  The "git pull" command does the same, but the "git pull"
-            updates files in your working directory and changes your commit
+            command updates files in your working directory and changes your commit
             history.  The "git fetch" command doesn't change your commit history,
             and updates files contained only in the hidden ".git" folder (not any
             files in your working directory).
 
-Because of this, "git fetch" is completely non-destructive—-you can run it at
-any time without any risk of altering your unsaved or uncommitted files.
+            Threrefore, "git fetch" is completely non-destructive—-you can run it at any
+            time without any risk of altering unsaved or uncommitted files in your git
+            workspace.  The "git pull" command actually runs the "git fetch" command
+            first, followed by the "git merge" or "git rebase" command.  It's the
+            "git merge" or "git rebase" that changes your commit history and files
+            in your git workspace.
 
+            After you run "git fetch" you should run "git diff" to see all file
+            changes made to the remote repository since you last pulled (using
+            "git pull") from the remote repository.  (For example, files changed
+            by other develpers.)
 
-            The "git fetch command updates your local record of the remote
+            Since the "git fetch' command doesn't change any files in your working
+            directory, you never need to undo or reset a "git fetch".  If you decide
+            you don't want to "git merge" or "git rebase" the files that have changed
+            on the remote repository, you have these three options.
 
-The "git pull" command downloads new data from a remote repository executes the "git fetch" command followed
-            by either the "git merge" or git rebase" command.  
+            1) Just ignore them.  Keep working and committing on your local branch
+               (main) as if "git fetch" was never run.
 
+            2) Run the "git cherry-pick" command.  If you want to merge only one out
+               of 50 commits made on the remote repository, you can run just that
+               single commit using this comand.
+               $ git cherry-pick <commit-hash>
+
+               The "git cherry-pick" will merge the remote file(s) into the file(s)
+               in your working directory without executing the "git merge" command.
+               After the merge is complete, "git cherry-pick" then executes the
+               "git add" and a "git commit" on the file(s).
+
+            3) Overwrite the remote repository WITH CAUTION!  If you decide your local
+               version should replace the unwanted remote commits, you can push your
+               version over the remote branch using the following command.  Doing this
+               should really be avoided unless your absolutely confident of making
+               this change.
+               $ git push --force-with-lease
 
 =============================================================================
 
