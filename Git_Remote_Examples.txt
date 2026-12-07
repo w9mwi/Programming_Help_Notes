@@ -150,7 +150,7 @@ GIT CLONE - Clones a remote Git repository to your local git repository/folder.
 =============================================================================
 
 GIT FETCH - The "git fetch" command downloads new commits, branches, and tags
-            from a remote repository that you don't yet have in your working
+            (from a remote repository) that you don't yet have in your working
             directory.  The "git pull" command does the same, but the "git pull"
             command updates files in your working directory and changes your commit
             history.  The "git fetch" command doesn't change your commit history,
@@ -161,13 +161,14 @@ GIT FETCH - The "git fetch" command downloads new commits, branches, and tags
             time without any risk of altering unsaved or uncommitted files in your git
             workspace.  The "git pull" command actually runs the "git fetch" command
             first, followed by the "git merge" or "git rebase" command.  It's the
-            "git merge" or "git rebase" that changes your commit history and files
-            in your git workspace.
+            "git merge" or "git rebase" command that changes your commit history and
+            files in your git workspace.
 
             After you run "git fetch" you should run "git diff" to see all file
             changes made to the remote repository since you last pulled (using
-            "git pull") from the remote repository.  (For example, files changed
-            by other develpers.)
+            "git pull") from the remote repository.  "git diff" will show the files
+            changed by others since you last pulled ("git pul") from the remote
+            repository.
 
             Since the "git fetch' command doesn't change any files in your working
             directory, you never need to undo or reset a "git fetch".  If you decide
