@@ -154,9 +154,9 @@ GIT FETCH - The "git fetch" command downloads new commits, branches, and tags
             directory.  The "git pull" command does the same, but the "git pull"
             command updates files in your working directory and changes your commit
             history.  The "git fetch" command doesn't change your commit history,
-            and updates files only in the hidden ".git" folder contained in your
-            working directory's.  So "git fetch" doesn't affect any files in your
-            working directory.
+            and updates files only in the hidden ".git" folder that's contained in
+            your working directory.  In other words, "git fetch" doesn't affect
+            any files in your working directory.
 
             The "git fetch" command is completely non-destructive—-you can run it any
             time without any risk of altering unsaved or uncommitted files in your git
