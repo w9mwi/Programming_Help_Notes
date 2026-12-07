@@ -154,30 +154,29 @@ GIT FETCH - The "git fetch" command downloads new commits, branches, and tags
             directory.  The "git pull" command does the same, but the "git pull"
             command updates files in your working directory and changes your commit
             history.  The "git fetch" command doesn't change your commit history,
-            and updates files only in the hidden ".git" folder so it doesn't affect
-            any files in your working directory.
+            and updates files only in the hidden ".git" folder contained in your
+            working directory's.  So "git fetch" doesn't affect any files in your
+            working directory.
 
-            Threrefore, "git fetch" is completely non-destructive—-you can run it at any
+            The "git fetch" command is completely non-destructive—-you can run it any
             time without any risk of altering unsaved or uncommitted files in your git
             workspace.  The "git pull" command actually runs the "git fetch" command
-            first, followed by the "git merge" or "git rebase" command.  It's the
-            "git merge" or "git rebase" command that changes your commit history and
-            files in your git workspace.
+            first, followed by either the "git merge" or "git rebase" command.  It's
+            the "git merge" or "git rebase" command that changes your commit history
+            and files in your git workspace.
 
-            After you run "git fetch" you should run "git diff" to see all file
-            changes made to the remote repository since you last pulled (using
-            "git pull") from the remote repository.  "git diff" will show the files
-            changed by others since you last pulled ("git pul") from the remote
-            repository.
+            After you run "git fetch" you should run "git diff" to see all file changes
+            made to the remote repository since you last pulled from the remote repository
+            via the "git pull" command.  "git diff" will show the files changed by others
+            since you last pulled ("git pul") from the remote repository.
 
             Since the "git fetch' command doesn't change any files in your working
             directory, you never need to undo or reset a "git fetch".  If you decide
             you don't want to run the "git merge" or "git rebase" commands after
             you run "git fetch", you have these three options.
 
-            1) Do nothing.  Keep working and committing on your local branch
-               (main) as if "git fetch" was never run.  This is the most
-               common choice.
+            1) Do nothing.  Keep working and committing files on your local branch
+               (main) as if "git fetch" was never run.  This is the most common choice.
 
             2) Run the "git cherry-pick" command.  If you want to merge only one of
                many commits made on the remote repository, you can run just that
