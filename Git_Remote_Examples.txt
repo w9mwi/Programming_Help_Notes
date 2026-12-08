@@ -100,13 +100,18 @@ GIT CLONE - Clones a remote Git repository to your local git repository/folder.
             to "main", which is specified by the nickname "origin".  Where "origin" points
             not to a branch, but to the remote repository.  For example, "origin" refers
             to a URL (i.e., https://github.com/w9mwi/My_Git_Repo) or to an ssh connection
-            (i.e., git@github.com:w9mwi/My_Git_Repo.git) of that remote repository.
-                   
+            (i.e., git@github.com:w9mwi/My_Git_Repo.git) of the remote repository.
 
-
+            The "git remote" command also uses the nickname "origin" to designate the URL
+            (i.e., https://github.com/w9mwi/My_Git_Repo) or the ssh connection (i.e.,
+            git@github.com:w9mwi/My_Git_Repo.git) of the remote repository.  The "git pull"
+            and "git push" commands will then communicate with that repository by default,
+            without having to specify any flag settings when running those commands.  When
+            you run "git clone", the "git clone" command actually executes the "git remote"
+            command as shown in the following paragraph.
 
             The "git clone" command is translated into 5 separate commands.  In this
-            example, the "git clone" command executed is translated int the following
+            example, the "git clone" command executed is translated into the following
             five commands.
             $ mkdir My_Git_Repo
             $ cd My_Git_Repo
