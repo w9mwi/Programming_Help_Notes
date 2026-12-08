@@ -98,7 +98,7 @@ GIT CLONE - Clones a remote Git repository to your local git repository/folder.
 
             When you run "git clone", Git automatically sets your local default branch
             to "main", which is specified by the nickname "origin".  Where "origin" points
-            not to a branch, but to the remote repository.  For example, "origin" refers
+            NOT to a branch, but to the remote repository.  For example, "origin" refers
             to a URL (i.e., https://github.com/w9mwi/My_Git_Repo) or to an ssh connection
             (i.e., git@github.com:w9mwi/My_Git_Repo.git) of the remote repository.
 
@@ -110,9 +110,8 @@ GIT CLONE - Clones a remote Git repository to your local git repository/folder.
             you run "git clone", the "git clone" command actually executes the "git remote"
             command as shown in the following paragraph.
 
-            The "git clone" command is translated into 5 separate commands.  In this
-            example, the "git clone" command executed is translated into the following
-            five commands.
+            The "git clone" command is literally translated into the following five Linux/Git
+            commands.  Here's an example.
             $ mkdir My_Git_Repo
             $ cd My_Git_Repo
             $ git init
@@ -130,27 +129,27 @@ GIT CLONE - Clones a remote Git repository to your local git repository/folder.
 
             To be safe, make certain the folder in your local directory that will hold
             the cloned repository (i.e., /home/tjb/My_Git_Repo) either doesn't exist,
-            or it is empty.
+            or it's empty.
 
             By default, Git clones only the repository's default branch, which is usually
             named "main" or "master"--it doesn't clone any other branches.  To clone a
             different branch from a remote repository specify the -b flag, followed by
             the branch name, like this.
-
             $ git clone -b branchName git@github.com:w9mwi/My_Git_Repo.git
 
-            Running this command also designates "origin" as the branch name you cloned.
-            Therefore, when you run the the "git fetch", "git pull", or "git push" commands
-            later, they will work without having to specify a branch name in those commands.
-            However, if you create a new branch on your local computer named "new_feature",
-            you will need to run the following command for it to appear on the remote repository.
+            If you run the above "git clone" command, the "git fetch", "git pull",
+            and "git push" commands will work on the branchName specified by default,
+            without having to specify a branch name when using those commands.
 
+            However, if you create a new branch on your local computer named "new_feature",
+            you will need to run the following command for that branch to appear on the
+            remote repository.
             $ git push -u origin new_feature
 
             The -u flag permanently links the connection between your local main
             branch and the remote "origin/main" branch so the next time you need
             to run the "git push", "git fetch" or "git pull" command, you can just
-            run those comands without specifying any flags or arguments.
+            run those commands without specifying any flags or arguments.
 
             If you need only the latest version of the code, instead of a history of every
             commit made, you can save time and disk space by running a "shallow clone".
