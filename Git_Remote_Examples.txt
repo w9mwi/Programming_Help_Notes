@@ -197,7 +197,14 @@ GIT FETCH - The "git fetch" command downloads new commits, branches, and tags
 
 =============================================================================
 
-GIT PULL - The "git pull" command is equivalent to running "git fetch" followed
+GIT PULL - The "git pull" command downloads the contents of a remote repository
+           into the working directory of your local repository.  "git pull"
+           works only on a single branch at a time, usually the "main" branch.
+           The branch that "git pull" works on is determined by the settings
+           specified in the command line flag settings the last time "git remote"
+           was run, or by the branch that was obtained when "git clone" was run.
+
+           The "git pull" command is equivalent to running "git fetch" followed
            by either the "git merge" or "git rebase" command.  Run the following
            git command to determine if "git pull" runs the "git merge" or
            "git rebase" command.
