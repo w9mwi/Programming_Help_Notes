@@ -971,7 +971,12 @@ GIT MERGE - For example, assume your local repository's working directory
                                         For another explanation of a 3-Way Merge, see the following web page.
                                         --> https://www.tutorialspoint.com/what-is-3-way-merge-or-merge-commit-in-git
 
-GIT REBASE    Rebasing allows you to move branches around by changing the commit that they are based on.
+GIT REBASE    Golden Rule of Rebasing:
+              Never rebase commits that have already been pushed to a SHARED remote repository.
+              Rewriting history that others have already downloaded forces collaborators into
+              messy synchronization conflicts.
+
+              Rebasing allows you to move branches around by changing the commit that they are based on.
               (Thus the name rebase.)
 
               Git rebase requires you to be on the branch that you want to alter.  In this example,
