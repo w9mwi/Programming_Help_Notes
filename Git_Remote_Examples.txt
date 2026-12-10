@@ -338,10 +338,15 @@ $ git branch             (Confirm you're on the newFeature branch)
 
 You can now begin making your code changes on the newFeature branch.  After you have added the
 new feature and fixed all the bugs, you must test all your code changes on the newFeature branch.
-Once all testing is successful, you must run one of the following two git commands on the
-newFeature branch to get your code changes on the main branch.
+Once all testing is successful on the newFeature branch, here's how to move your code changes to
+the main branch...
 
-1) $ git merge main  (Run this command on the newFeature branch)
+$ git switch main  (Checkout the main branch)
+$ git branch       (Confirm you're on the main branch)
+
+Run ONLY ONE of the following two commands from the main branch.
+
+1) $ git merge newFeature  (Run this command from the main branch)
 
    The "git merge main" command copies all your file commits made on the newFeature branch to
    the main branch.  If there are any merge conflicts, you will be prompted to fix them in the
@@ -358,7 +363,7 @@ newFeature branch to get your code changes on the main branch.
    history will be somewhat different than your newFeature branch because it includes commits
    made by others.
 
-2) $ git rebase main  (Run this command on the newFeature branch)
+2) $ git rebase main  (Run this command from the main branch)
 
    The "git rebase" command rewrites history by moving your commits onto the tip of another branch to create a single, straight line.
 
