@@ -313,3 +313,56 @@ GIT MERGE - The following 7 steps demonstrate the process of code development.  
 
            7) Run "git push" so all your code changes get sent to the remote repository,
               which is used to build the production release.
+
+=============================================================
+=============================================================
+
+GIT MERGE -
+GIT REBASE -
+
+Assume you want develop a new feature and fix some bugs.  Those changes must get implemented on git's main branch because the main branch contains the production code.  As you're adding the new feature and fixing bugs, you must NOT make those code changes on the main branch because while you're doing so, someone might release your unfinished code changes (on the main branch) to production.
+
+Before you make any code changes, you must first create a new branch that's a copy of the main branch, like this...
+
+$ git switch main        (Checkout the main branch)
+$ git branch             (Confirm you're on the main branch)
+$ git branch newFeature  (Create a newFeature branch--it will be a copy of the main branch)
+$ git branch             (Confirm the newFeature branch was created)
+$ git switch newFeature  (Checkout the newFeature branch)
+$ git branch             (Confirm you're on the newFeature branch)
+
+You can now begin making code changes on the newFeature branch.  After you have added the new feature and fixed all the bugs, you must test all your code changes on the newFeature branch.  Once all testing is successful, you must perform one of the following two git commands on the newFeature branch to get your code changes on the main branch.
+
+1) $ git merge main  (Run this command on the newFeature branch)
+
+   The "git merge main" command copies all your file commits made on the newFeature branch to the main branch.
+   If there are any merge conflicts, you will be prompted to fix them in the editor that pops up.
+
+   The main branch will preserve the commit history/comments you added on the newFeature branch.  So if
+   you run the "git log --oneline" command on the main branch, it will display the commits you made on
+   the newFeature branch.
+
+   Running "git merge main" command generates an additional commit on the main by popping up an
+   editor and allowing you to add a comment.
+
+   If changes were made to the main branch since you last checked it out, the main branch commit history
+   will be somewhat different than your newFeature branch because it reflects commits made by others.
+
+2) $ git rebase main  (Run this command on the newFeature branch)
+
+   The "git rebase" command rewrites history by moving your commits onto the tip of another branch to create a single, straight line.
+
+======================
+
+To view all "git config" settings for your local repository, run the following command
+from a local git repository.  These settings are stored in the ".git/config" file of
+your local repository.
+$ git config --local --list  (Must run from a local git repository)
+
+To view all "git config" global settings, run the following command.  These settings
+are stored in the "~/.gitconfig" file of your home directory.
+$ git config --global --list
+
+======================
+
+
