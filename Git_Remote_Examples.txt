@@ -391,10 +391,12 @@ You can delete a git config setting directly from the command line.  Here are so
 $ git config --local  --unset user.email (Delete the local repository setting.)
 $ git config --global --unset user.email (Delete the global repository setting.)
 
-You can add/edit or delete a git config setting by directly editing one of these two files.
+You directly edit a config file to change its settings.
+1) Run the following command from a local repository to edit only local git config settings.
+   $ git config --edit
+2) Edit the ~/.gitconfig" file in your home directory to change GLOBAL git config settings.
+3) Edit the ".git/config" file in your local repository to change LOCAL git config settings.
 
-1) Edit the ~/.gitconfig" file in your home directory to change GLOBAL git config settings.
-2) Edit the ".git/config" file in your local repository to change LOCAL git config settings.
 
 ======================
 
