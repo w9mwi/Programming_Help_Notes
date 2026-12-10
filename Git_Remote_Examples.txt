@@ -321,10 +321,10 @@ GIT MERGE -
 GIT REBASE -
 
 Assume you want develop a new feature and fix some bugs.  Those changes must get
-implemented on git's main branch because the main branch contains the production
-code.  As you're adding the new feature and fixing bugs, you must NOT make those
-code changes on the main branch because while you're doing so, someone might
-release your unfinished code changes (on the main branch) to production.
+implemented on git's main branch because it contains code that goes to production.
+As you're adding the new feature and fixing bugs, you must NOT make those code
+changes on the main branch because someone could move your unfinished code changes
+(on the main branch) to production.
 
 Instead of making your code changes on the main branch, you must create a new branch
 that's a copy of the main branch, like this...
