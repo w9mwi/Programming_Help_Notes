@@ -375,8 +375,12 @@ $ git config --global --list
 
 The view all "git config" settings for a local repository and global "git config"
 settings, plus the file in which those settings are stored, run this command from
-a local git repository...
+a local git repository.
 $ git config --list --show-origin
+
+Run the following command to display all possible settings for the git "rebase" command.
+Replace "rebase" for with any valid git command to view all its possible settings.
+$ git help config | grep -i "rebase"
 ======================
 
 
