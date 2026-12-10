@@ -320,9 +320,14 @@ GIT MERGE - The following 7 steps demonstrate the process of code development.  
 GIT MERGE -
 GIT REBASE -
 
-Assume you want develop a new feature and fix some bugs.  Those changes must get implemented on git's main branch because the main branch contains the production code.  As you're adding the new feature and fixing bugs, you must NOT make those code changes on the main branch because while you're doing so, someone might release your unfinished code changes (on the main branch) to production.
+Assume you want develop a new feature and fix some bugs.  Those changes must get
+implemented on git's main branch because the main branch contains the production
+code.  As you're adding the new feature and fixing bugs, you must NOT make those
+code changes on the main branch because while you're doing so, someone might
+release your unfinished code changes (on the main branch) to production.
 
-Before you make any code changes, you must first create a new branch that's a copy of the main branch, like this...
+Instead of making your code changes on the main branch, you must create a new branch
+that's a copy of the main branch, like this...
 
 $ git switch main        (Checkout the main branch)
 $ git branch             (Confirm you're on the main branch)
@@ -331,22 +336,27 @@ $ git branch             (Confirm the newFeature branch was created)
 $ git switch newFeature  (Checkout the newFeature branch)
 $ git branch             (Confirm you're on the newFeature branch)
 
-You can now begin making code changes on the newFeature branch.  After you have added the new feature and fixed all the bugs, you must test all your code changes on the newFeature branch.  Once all testing is successful, you must perform one of the following two git commands on the newFeature branch to get your code changes on the main branch.
+You can now begin making your code changes on the newFeature branch.  After you have added the
+new feature and fixed all the bugs, you must test all your code changes on the newFeature branch.
+Once all testing is successful, you must run one of the following two git commands on the
+newFeature branch to get your code changes on the main branch.
 
 1) $ git merge main  (Run this command on the newFeature branch)
 
-   The "git merge main" command copies all your file commits made on the newFeature branch to the main branch.
-   If there are any merge conflicts, you will be prompted to fix them in the editor that pops up.
+   The "git merge main" command copies all your file commits made on the newFeature branch to
+   the main branch.  If there are any merge conflicts, you will be prompted to fix them in the
+   editor that pops up.
 
-   The main branch will preserve the commit history/comments you added on the newFeature branch.  So if
-   you run the "git log --oneline" command on the main branch, it will display the commits you made on
-   the newFeature branch.
+   The main branch will preserve the commit history/comments you added on the newFeature branch.
+   If you run the "git log --oneline" command on the main branch, it will display the commits
+   you made on the newFeature branch.
 
    Running "git merge main" command generates an additional commit on the main by popping up an
    editor and allowing you to add a comment.
 
-   If changes were made to the main branch since you last checked it out, the main branch commit history
-   will be somewhat different than your newFeature branch because it reflects commits made by others.
+   If changes were made to the main branch since you last checked it out, the main branch commit
+   history will be somewhat different than your newFeature branch because it includes commits
+   made by others.
 
 2) $ git rebase main  (Run this command on the newFeature branch)
 
