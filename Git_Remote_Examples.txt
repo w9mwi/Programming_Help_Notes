@@ -404,5 +404,11 @@ You directly edit a config file to change its settings.
 
 
 ======================
+FOR GIT PULL
+============
+The "pull.rebase" setting in git config determines what happens when running the "git merge"
+command.  To see the current git config pull.rebase setting, run this command.
+$ git config --list --show-origin | grep pull.rebase
 
-
+When pull.rebase=false, running git merge will perform a "git merge".  When pull.rebase=true,
+running "git merge" executes the "git rebase" command instead of "git merge".
