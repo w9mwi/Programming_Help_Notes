@@ -218,21 +218,27 @@ GIT PULL - The "git pull" command downloads the contents of a remote repository
            was run, or by the branch that was obtained when "git clone" was run.
 
            The "git pull" command is equivalent to running "git fetch" followed
-           by either the "git merge" or "git rebase" command.  Run the following
-           git command to determine if "git pull" runs the "git merge" or
+           by either the "git merge" or the "git rebase" command.  Run the following
+           git command to determine if "git pull" runs the "git merge" or the
            "git rebase" command.
-
            $ git config --get pull.rebase
 
-           To determine if the above rule is set globally (in your /user/___ file),
-           or in the .git/config file of your current local repository, run the following
-           git command.
+           If pull.rebase=false, then "git merge" performs a "git merge".
+           If pull.rebase=true, then "git merge" performs a "git rebase".
+           If pull.rebase is not set, then "git merge" performs a "git merge".
+           You can change the pull.rebase value via the "git config" command.
 
+           IMPORTANT: If the main branch (from which the current branch was created)
+                      has NOT changed since the last time you ran "git pull", and if
+                      pull.rebase=false, then "git merge" performs a Fast-Forward merge,
+                      which is similar to a merge, but is NOT a merge.
+
+           To determine the value of the pull.rebase variable for your local repository,
+           and globally, run the following command.
            $ git config --show-origin --get pull.rebase
 
            To determine if a specific branch has its own pull behavior configured,
            run the following command.
-
            $ git config --get-regexp "branch\..*\.rebase"
 
            The "git pull" command is typically run in a developer's local repository
@@ -317,8 +323,18 @@ GIT MERGE - The following 7 steps demonstrate the process of code development.  
 =============================================================
 =============================================================
 
-GIT MERGE -
+This section explains "git merge" and "git rebase" at the level you must understand to be proficient.
+
+GIT MERGE - When the "git merge command is run, it executes either the "git merge" command,
+            or the "git rebase" command instead.  This behavior is based on reading the
+            setting of the git config pull.rebase variable.
+            If pull.rebase=false, then "git merge" performs a "git merge".
+            If pull.rebase=true, then "git merge" performs a "git rebase".
+            If pull.rebase is not set, then "git merge" performs a "git merge".
+
 GIT REBASE -
+
+
 
 Assume you want develop a new feature and fix some bugs.  Those changes must get
 implemented on git's main branch because it contains code that goes to production.
