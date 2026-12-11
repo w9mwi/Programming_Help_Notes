@@ -231,13 +231,17 @@ GIT PULL - The "git pull" command downloads the contents of a remote repository
            IMPORTANT: If the main branch (from which the current branch was created)
                       has NOT changed since the last time you ran "git pull", and if
                       pull.rebase=false, then "git merge" performs a Fast-Forward Merge,
-                      which is similar to a merge, but is NOT a merge.
+                      which is similar to a git rebase, but is NOT a rebase.
 
                       A Fast-Forward Merge occurs when Git sees that the main branch is
                       a direct ancestor of the newFeature branch with no diverging work.
                       The Fast-Forward Merge slides the main branch pointer forward to
                       match the newFfeature branch's latest commit.  The following
                       diagram shows the behavior of a Fast Forward Merge.
+
+                      A Fast-Forward merge does NOT generate a new commit.  The main
+                      branch and the newFeature branch are now the same branch, having
+                      the same commits.
 
                       BEFORE `git merge newFeature` (While on main branch):
 
