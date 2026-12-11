@@ -239,11 +239,6 @@ GIT PULL - The "git pull" command downloads the contents of a remote repository
                       match the newFfeature branch's latest commit.  The following
                       diagram shows the behavior of a Fast Forward Merge.
 
-                      A Fast-Forward Merge does NOT generate a new commit.  The main
-                      branch and the newFeature branch are now the same branch, so they
-                      have the same commits.  Running "git rebase" performs Fast-Forward
-                      Merge, and then adds a new commit message.
-
                       BEFORE `git merge newFeature` (While on main branch):
 
                       A---B             <-- main branch
@@ -253,6 +248,14 @@ GIT PULL - The "git pull" command downloads the contents of a remote repository
                        AFTER `git merge feature` a Fast-Forward Merge is performed.
 
                        A---B---C---D     <-- main branch, feature branch
+
+                      A Fast-Forward Merge does NOT generate a new commit.  The main
+                      branch and the newFeature branch are now the same branch, so they
+                      have the same commits.  Running "git rebase" performs Fast-Forward
+                      Merge, and then adds a new commit message so you can describe that
+                      the newFeature branch has been mergged into the main branch.
+
+
 
 
 
