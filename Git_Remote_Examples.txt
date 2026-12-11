@@ -251,10 +251,10 @@ GIT PULL - The "git pull" command downloads the contents of a remote repository
                        A---B---C---D     <-- main branch, feature branch
 
                       A Fast-Forward Merge does NOT generate a new commit.  The main
-                      branch and the newFeature branch are now the same branch, so they
-                      have the same commits.  Running "git rebase" performs Fast-Forward
-                      Merge, and then adds a new commit message so you can describe that
-                      the newFeature branch has merged into the main branch.
+                      branch and the newFeature branch are now identical copies, so they
+                      have identical commits.  Running "git rebase" first performs a
+                      Fast-Forward Merge, and then performs a new commit in which you
+                      can add a message describing the rebase.
 
            To determine the value of the pull.rebase variable for your local repository,
            and globally, run the following command.
