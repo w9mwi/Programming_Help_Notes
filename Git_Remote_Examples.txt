@@ -230,8 +230,34 @@ GIT PULL - The "git pull" command downloads the contents of a remote repository
 
            IMPORTANT: If the main branch (from which the current branch was created)
                       has NOT changed since the last time you ran "git pull", and if
-                      pull.rebase=false, then "git merge" performs a Fast-Forward merge,
+                      pull.rebase=false, then "git merge" performs a Fast-Forward Merge,
                       which is similar to a merge, but is NOT a merge.
+
+                      A Fast-Forward Merge occurs when Git sees that the main branch is
+                      a direct ancestor of the newFeature branch with no diverging work.
+                      The Fast-Forward Merge slides the main branch pointer forward to
+                      match the newFfeature branch's latest commit.  The following
+                      diagram shows the behavior of a Fast Forward Merge.
+
+                      BEFORE `git merge newFeature` (While on main branch):
+
+                      A---B             <-- main branch
+                            \
+                             C---D      <-- newFeature branch
+
+                       AFTER `git merge feature` a Fast-Forward Merge is performed.
+
+                       A---B---C---D     <-- main branch, feature branch
+
+
+
+• Git sees that main is a direct ancestor of feature with no diverging work. Instead of creating a new merge commit, Git simply slides the main branch pointer forward to match feature's latest commit.
+
+• Why it is NOT a rebase: A rebase rewrites history by taking commits, copying them as brand-new commits (with new commit hashes and timestamps), and re-attaching them onto a new base. During a fast-forward merge, zero commits are recreated or altered. The existing commit hashes stay completely intact.
+
+
+
+
 
            To determine the value of the pull.rebase variable for your local repository,
            and globally, run the following command.
