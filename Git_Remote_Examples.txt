@@ -230,8 +230,9 @@ GIT PULL - The "git pull" command downloads the contents of a remote repository
 
            IMPORTANT: If the main branch (from which the current branch was created)
                       has NOT changed since the last time you ran "git pull", and if
-                      pull.rebase=false, then "git merge" performs a Fast-Forward Merge,
-                      which is similar to a git rebase, but is NOT a rebase.
+                      pull.rebase=false, then "git merge" performs a Fast-Forward Merge.
+                      A Fast-Forward Merge is identical to "git rebase" except that
+                      it doesn't perform a new commit, while "git rebase" does.
 
                       A Fast-Forward Merge occurs when Git sees that the main branch is
                       a direct ancestor of the newFeature branch with no diverging work.
@@ -253,19 +254,7 @@ GIT PULL - The "git pull" command downloads the contents of a remote repository
                       branch and the newFeature branch are now the same branch, so they
                       have the same commits.  Running "git rebase" performs Fast-Forward
                       Merge, and then adds a new commit message so you can describe that
-                      the newFeature branch has been mergged into the main branch.
-
-
-
-
-
-• Git sees that main is a direct ancestor of feature with no diverging work. Instead of creating a new merge commit, Git simply slides the main branch pointer forward to match feature's latest commit.
-
-• Why it is NOT a rebase: A rebase rewrites history by taking commits, copying them as brand-new commits (with new commit hashes and timestamps), and re-attaching them onto a new base. During a fast-forward merge, zero commits are recreated or altered. The existing commit hashes stay completely intact.
-
-
-
-
+                      the newFeature branch has merged into the main branch.
 
            To determine the value of the pull.rebase variable for your local repository,
            and globally, run the following command.
@@ -280,8 +269,8 @@ GIT PULL - The "git pull" command downloads the contents of a remote repository
 
            * Finished the task she's working on.  Such as fixing bugs, adding new
              features, or making other change(s) to her local repository.
-           * Has completed testing all those changes.
-           * Has run "git add" and "git commit" on all those files.
+           * Has successfuly tested all those changes.
+           * Has run "git add" and "git commit" on all files changes.
            * Has successfully pushed those local repository changes to her
              remote "forked" repository via the "git push" command.
            * The Code Maintainer, Team Lead, or Release Manager has approved
@@ -298,9 +287,10 @@ GIT PULL - The "git pull" command downloads the contents of a remote repository
                      because it changes the contents of your local repository.  It's
                      safer to run "git fetch" instead of "git pull" because "git fetch"
                      allows you to inspect imported file changes (from other developers)
-                     before those changes are made to your repository.  After you've
-                     inspected any file changes, run either the "git merge" or
-                     "git rebase" command to force the change in your local repository.
+                     using the "git diff" command before those changes are made to your
+                     repository.  After you've inspected the file changes, run either the
+                     "git merge" or "git rebase" command to force the file changes into
+                     the working directory of your local repository.
 
 =============================================================================
 
