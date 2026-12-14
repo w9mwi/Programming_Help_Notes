@@ -223,8 +223,8 @@ GIT PULL - The "git pull" command downloads the contents of a remote repository
            "git rebase" command.
            $ git config --get pull.rebase
 
-           If pull.rebase=false, then "git merge" performs a "git merge".
            If pull.rebase=true, then "git merge" performs a "git rebase".
+           If pull.rebase=false, then "git merge" performs a "git merge".
            If pull.rebase is not set, then "git merge" performs a "git merge".
            You can change the pull.rebase value via the "git config" command.
 
@@ -237,16 +237,17 @@ GIT PULL - The "git pull" command downloads the contents of a remote repository
                       A Fast-Forward Merge occurs when Git sees that the main branch is
                       a direct ancestor of the newFeature branch with no diverging work.
                       The Fast-Forward Merge slides the main branch pointer forward to
-                      match the newFfeature branch's latest commit.  The following
+                      match the newFeature branch's latest commit.  The following
                       diagram shows the behavior of a Fast Forward Merge.
 
-                      BEFORE `git merge newFeature` (While on main branch):
+                      BEFORE "git merge newFeature" is run while on the main branch.
 
                       A---B             <-- main branch
                             \
                              C---D      <-- newFeature branch
 
-                       AFTER `git merge feature` a Fast-Forward Merge is performed.
+                       AFTER "git merge newFeature" is run while on the main branch,
+                              a Fast-Forward Merge was performed.
 
                        A---B---C---D     <-- main branch, feature branch
 
