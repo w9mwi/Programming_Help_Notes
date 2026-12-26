@@ -1,8 +1,8 @@
 REMOTE REPOSITORY
 =================
-A remote Git repository is usually located on a remote server.  However,
-any repository that's not the one you're working from is considered
-"remote", even if that other repository is located on your computer.
+A remote Git repository is usually located on a remote server.  However, any
+repository that's not the repository you're working from is considered "remote",
+even if that other repository is located on your computer.
 
 ============================================================================================
 
