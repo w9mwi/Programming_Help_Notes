@@ -6,8 +6,8 @@ even if that other repository is located on your computer.
 
 ============================================================================================
 
-GIT COMMANDS USED TO COMMUNICATE WITH A REMOTE REPOSITORY
-=========================================================
+GIT COMMANDS THAT COMMUNICATE WITH A REMOTE REPOSITORY
+======================================================
 There are only four Git commands that communicate between a local Git repository
 (located on your computer) and a remote Git repository.
 
@@ -31,10 +31,11 @@ by using the Linux "curl" command.
 This tutorial only covers creating a new remote git repository via
 a web browser, and not via the "curl" command.
 
-
-1) Navigate to your user account on github.com or bitbucket.org via
-   a web browser and create a new reposirory named My_Git_Repo and
-   leave it empty.
+1) Navigate to your user account on github.com or bitbucket.org via a
+   web browser and create a new reposirory named My_Git_Repo.  Once a
+   new remote repository is created, you can link to that repository
+   via any local repository on your computer so you can upload or download
+   files from your local repository to the remote repository.
 
 2) On your local computer, open a command-line console window and create a
    new folder named "My_Git_Repo".  Next, navigate into that My_Git_Repo
@@ -47,7 +48,8 @@ a web browser, and not via the "curl" command.
    those files into your local repository by running the following commands.
    $ git add .
    $ git commit -m "A comment describing the new files committed."
-   $ git status  (Confirm this command returns the following 2 lines of text.)
+   $ git status
+   Confirm the "git status" command returns the following 2 lines of text.
    On branch main
    nothing to commit, working tree clean
 
