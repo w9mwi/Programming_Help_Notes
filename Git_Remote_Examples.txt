@@ -70,12 +70,12 @@ a web browser, and not via the "curl" command.
    finishes, your files and commit history will appear in the remote My_Git_Repo repository
    located on the github.com server.
 
-   In the above "git push" command...
-   * "origin" designates the nickname you of the remote server.
+   In the "git push" command shown above...
+   * "origin" designates the nickname given to the remote server.
    * "main" designates the branch pushed to the remote github server.
    * The -u flag permanently links the connection between your local main
      branch and the remote "origin/main" branch so the next time you need
-     to run the "git push", "git fetch" of "git pull" command, you can just
+     to run the "git push", "git fetch" of "git pull" command, you can
      run "git push" without specifying any flags or arguments.
 
    The following command prints the names of all remote repositories.
