@@ -228,9 +228,12 @@ GIT PULL - The "git pull" command downloads the contents of a remote repository
            "git rebase" command.
            $ git config --get pull.rebase
 
-           If pull.rebase=true, then "git merge" performs a "git rebase".
+           If pull.rebase=true, then "git merge" will perform perform only one of the following:
+           * A Fast-Forward merge if both branches share the same...
+           * A rebase, 
            If pull.rebase=false, then "git merge" performs a "git merge".
            If pull.rebase is not set, then "git merge" performs a "git merge".
+
            You can change the pull.rebase value via the "git config" command.
 
            IMPORTANT: If the main branch (from which the current branch was created)
