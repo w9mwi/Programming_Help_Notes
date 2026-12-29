@@ -99,9 +99,10 @@ GIT CLONE - Clones a remote Git repository to your local git repository/folder.
             $ git clone git@github.com:w9mwi/My_Git_Repo.git
 
             When you run "git clone", Git automatically sets your local default branch
-            to "main", which is specified by the nickname "origin".  Where "origin" points
-            NOT to a branch, but to the remote repository.  For example, "origin" refers
-            to a URL (i.e., https://github.com/w9mwi/My_Git_Repo) or to an ssh connection
+            to "main".  Bt default, the "git clone" command also deignates "origin" as
+            the nickname given to the remote repository.  (The nickname "origin" does
+            NOT designate any branch name  For example, "origin" refers to a URL
+            (i.e., https://github.com/w9mwi/My_Git_Repo) or to an ssh connection
             (i.e., git@github.com:w9mwi/My_Git_Repo.git) of the remote repository.
 
             The "git remote" command also uses the nickname "origin" to designate the URL
@@ -109,11 +110,8 @@ GIT CLONE - Clones a remote Git repository to your local git repository/folder.
             git@github.com:w9mwi/My_Git_Repo.git) of the remote repository.  The "git pull"
             and "git push" commands will then communicate with that repository by default,
             without having to specify any flag settings when running those commands.  When
-            you run "git clone", the "git clone" command actually executes the "git remote"
-            command as shown in the following paragraph.
-
-            The "git clone" command is literally translated into the following five Linux/Git
-            commands.  Here's an example.
+            you run "git clone", the "git clone" command is literally translated into the
+            following five Linux/Git commands.  Here's an example...
             $ mkdir My_Git_Repo
             $ cd My_Git_Repo
             $ git init
