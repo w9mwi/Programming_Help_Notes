@@ -73,10 +73,13 @@ a web browser, and not via the "curl" command.
    In the "git push" command shown above...
    * "origin" designates the nickname given to the remote server.
    * "main" designates the branch pushed to the remote github server.
+
    * The -u (upstream) flag permanently links the connection between your
-     local main branch and the remote "origin/main" branch so the next time
-     you run "git push", "git fetch" or "git pull", you can run "git push"
-     without specifying any flags or arguments.
+     local "main" branch and the "main" branch on the remote repository.
+     If the "new_feature" branch doesn't exist on the remote repository,
+     one will be created.  Now, the next time you run "git push",
+     "git fetch" or "git pull", you can run those commands without specifying
+     any flags or arguments.
 
    The following command prints the names of all remote repositories.
    The returning text will be similar to the text below the command.
@@ -147,9 +150,11 @@ GIT CLONE - Clones a remote Git repository to your local git repository/folder.
             $ git push -u origin new_feature
 
             The -u (upstream) flag permanently links the connection between your
-            local main branch and the remote "origin/main" branch so the next time
-            you run "git push", "git fetch" or "git pull", you can run "git push"
-            without specifying any flags or arguments.
+            local "new_feature" branch and the "new_feature" branch on the remote
+            repository.  If the "new_feature" branch doesn't exist on the remote
+            repository, one will be created.  Now, the next time you run "git push",
+            "git fetch" or "git pull", you can run those commands without specifying
+            any flags or arguments.
 
             If you need only the latest version of the code, instead of a history of every
             commit made, you can save time and disk space by running a "shallow clone"
