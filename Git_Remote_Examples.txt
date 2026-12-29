@@ -141,9 +141,9 @@ GIT CLONE - Clones a remote Git repository to your local git repository/folder.
             and "git push" commands will work on the branchName specified by default,
             without having to specify a branch name when using those commands.
 
-            However, if you create a new branch on your local computer named "new_feature",
-            you will need to run the following command for that branch to appear on the
-            remote repository.
+            If you create a new branch on your local computer named "new_feature", and
+            you want to "git push" the "new_feature" branch to the remote repository,
+            run the following command.
             $ git push -u origin new_feature
 
             The -u flag permanently links the connection between your local main
