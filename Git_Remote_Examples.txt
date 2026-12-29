@@ -73,10 +73,10 @@ a web browser, and not via the "curl" command.
    In the "git push" command shown above...
    * "origin" designates the nickname given to the remote server.
    * "main" designates the branch pushed to the remote github server.
-   * The -u flag permanently links the connection between your local main
-     branch and the remote "origin/main" branch so the next time you need
-     to run the "git push", "git fetch" of "git pull" command, you can
-     run "git push" without specifying any flags or arguments.
+   * The -u (upstream) flag permanently links the connection between your
+     local main branch and the remote "origin/main" branch so the next time
+     you run "git push", "git fetch" or "git pull", you can run "git push"
+     without specifying any flags or arguments.
 
    The following command prints the names of all remote repositories.
    The returning text will be similar to the text below the command.
@@ -146,14 +146,14 @@ GIT CLONE - Clones a remote Git repository to your local git repository/folder.
             run the following command.
             $ git push -u origin new_feature
 
-            The -u flag permanently links the connection between your local main
-            branch and the remote "origin/main" branch so the next time you need
-            to run the "git push", "git fetch" or "git pull" command, you can just
-            run those commands without specifying any flags or arguments.
+            The -u (upstream) flag permanently links the connection between your
+            local main branch and the remote "origin/main" branch so the next time
+            you run "git push", "git fetch" or "git pull", you can run "git push"
+            without specifying any flags or arguments.
 
             If you need only the latest version of the code, instead of a history of every
-            commit made, you can save time and disk space by running a "shallow clone".
-            To do that specify the --depth flag as in the following command.
+            commit made, you can save time and disk space by running a "shallow clone"
+            by specifying the --depth flag as in the following command.
 
             git clone --depth 1 git@github.com:w9mwi/My_Git_Repo.git
 
