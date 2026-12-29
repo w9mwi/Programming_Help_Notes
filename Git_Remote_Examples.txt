@@ -221,12 +221,15 @@ GIT PULL - The "git pull" command downloads the contents of a remote repository
            The branch that "git pull" works on is determined by the settings
            specified in the command line flag settings the last time "git remote"
            was run, or by the branch that was obtained when "git clone" was run.
-
-           The "git pull" command is equivalent to running "git fetch" followed
-           by either the "git merge" or the "git rebase" command.  Run the following
-           git command to determine if "git pull" runs the "git merge" or the
-           "git rebase" command.
+           
+           Running the "git pull" command is equivalent to running the "git fetch"
+           command followed by either the "git merge" or "git rebase" command.
+           Run the following git command to determine if "git pull" runs the
+           "git merge" or the "git rebase" command.
            $ git config --get pull.rebase
+
+           When the pull.rebase variable 
+
 
            If pull.rebase=true, then "git merge" will perform perform only one of the following:
            * A Fast-Forward merge if both branches share the same...
