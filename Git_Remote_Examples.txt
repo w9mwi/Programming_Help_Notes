@@ -118,7 +118,7 @@ GIT CLONE - Clones a remote Git repository to your local git repository/folder.
             $ git remote add origin git@github.com:w9mwi/My_Git_Repo.git
             $ git pull origin main
 
-            If the remote repo is located at https://bitbucket.org/iwm9w/My_Git_Rrepo
+            If the remote repo is located at https://bitbucket.org/iwm9w/My_Git_Repo
             replace the "github.com:w9mwi" text in the two commands above with the
             text "ssh.bitbucket.org:iwm9w" instead.
 
